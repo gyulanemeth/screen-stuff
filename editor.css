@@ -1,0 +1,186 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  background: #111120;
+  color: #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── Toolbar ── */
+#toolbar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: #1a1a2e;
+  border-bottom: 1px solid #2e2e4e;
+  gap: 8px;
+}
+
+.toolbar-left, .toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tbtn {
+  padding: 6px 14px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: background 0.15s, opacity 0.15s;
+}
+
+.tbtn:disabled { opacity: 0.4; cursor: default; }
+
+.tbtn-primary  { background: #2d6be4; color: #fff; }
+.tbtn-primary:not(:disabled):hover  { background: #2558c4; }
+
+.tbtn-outline  { background: transparent; color: #a0a0c8; border: 1px solid #3a3a5c; }
+.tbtn-outline:not(:disabled):hover  { background: #2e2e4e; }
+.tbtn-outline.active { background: #2e2e4e; border-color: #e63946; color: #e63946; }
+
+.tbtn-ghost    { background: transparent; color: #666690; }
+.tbtn-ghost:not(:disabled):hover    { color: #a0a0c8; }
+
+/* ── Canvas area ── */
+#canvas-area {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 16px;
+  position: relative;
+  min-height: 0;
+}
+
+#canvas-wrap {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.6);
+}
+
+#mainCanvas {
+  display: block;
+  max-width: 100%;
+  /* height auto via CSS — canvas will be 100% wide, height proportional */
+}
+
+#selCanvas {
+  position: absolute;
+  inset: 0;
+  cursor: crosshair;
+  /* same CSS size as mainCanvas — JS keeps them in sync */
+}
+
+#loadingMsg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 16px;
+  color: #6666aa;
+}
+
+#loadingMsg.hidden { display: none; }
+
+/* ── Notes area ── */
+#notes-area {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 16px;
+  background: #16213e;
+  border-top: 1px solid #2e2e4e;
+}
+
+.notes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.notes-header label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #7070a0;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.rec-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tbtn-sm { padding: 3px 10px; font-size: 12px; }
+
+#notesInput {
+  background: #0f0f1f;
+  border: 1px solid #2e2e4e;
+  border-radius: 5px;
+  color: #e0e0e0;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 8px 10px;
+  resize: vertical;
+  min-height: 72px;
+  max-height: 200px;
+  outline: none;
+}
+
+#notesInput:focus { border-color: #3d3d6e; }
+
+/* ── Status bar ── */
+#statusBar {
+  flex-shrink: 0;
+  height: 24px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  color: #5555aa;
+  background: #0f0f1f;
+  border-top: 1px solid #1a1a2e;
+}
+
+#statusBar.ok   { color: #4caf82; }
+#statusBar.err  { color: #e63946; }
+#statusBar.busy { color: #f0a500; }
+
+/* ── Recording in toolbar ── */
+.tbtn-record-active {
+  background: #e63946 !important;
+  color: #fff !important;
+  border-color: #e63946 !important;
+}
+
+.rec-ind {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e63946;
+  animation: rec-blink 1s step-start infinite;
+}
+
+.rec-time {
+  font-size: 12px;
+  color: #e63946;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes rec-blink { 50% { opacity: 0; } }

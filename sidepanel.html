@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ScreenStuff</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header>
+    <h1>ScreenStuff</h1>
+  </header>
+
+  <main>
+    <!-- Project folder -->
+    <div class="card">
+      <div class="card-row">
+        <span class="card-label">Project Folder</span>
+        <button class="btn btn-sm btn-secondary" id="folderBtn">Choose…</button>
+      </div>
+      <p class="folder-name" id="folderName">No folder selected</p>
+    </div>
+
+    <!-- Highlight mode -->
+    <div class="card">
+      <div class="card-row">
+        <span class="card-label">Highlight Mode</span>
+        <label class="toggle">
+          <input type="checkbox" id="highlightToggle" />
+          <span class="toggle-track"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Screenshot shortcut -->
+    <div class="card shortcut-card">
+      <span class="card-label">Screenshot</span>
+      <span class="shortcut-keys"><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></span>
+    </div>
+
+    <!-- Notes preview -->
+    <div class="card preview-card">
+      <div class="card-row">
+        <span class="card-label">Project Notes</span>
+        <div class="tab-group">
+          <button class="tab-btn active" id="tabMd">Markdown</button>
+          <button class="tab-btn" id="tabPreview">Preview</button>
+          <button class="icon-btn" id="refreshBtn" title="Refresh">↻</button>
+        </div>
+      </div>
+      <div id="mdView" class="notes-view"><em class="placeholder">No project folder selected.</em></div>
+      <div id="htmlView" class="notes-view hidden"></div>
+      <p class="status" id="previewStatus"></p>
+    </div>
+  </main>
+
+  <script src="storage.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

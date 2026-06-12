@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Screenshot Editor</title>
+  <link rel="stylesheet" href="editor.css" />
+</head>
+<body>
+  <div id="toolbar">
+    <div class="toolbar-left">
+      <button class="tbtn tbtn-outline" id="cropBtn">Crop</button>
+      <button class="tbtn tbtn-outline" id="applyCropBtn" disabled>Apply Crop</button>
+      <button class="tbtn tbtn-ghost" id="resetBtn">Reset</button>
+    </div>
+    <div class="toolbar-right">
+      <button class="tbtn tbtn-primary" id="saveBtn">Save to Project</button>
+      <button class="tbtn tbtn-ghost" id="cancelBtn">Cancel</button>
+    </div>
+  </div>
+
+  <div id="canvas-area">
+    <div id="canvas-wrap">
+      <canvas id="mainCanvas"></canvas>
+      <canvas id="selCanvas"></canvas>
+    </div>
+    <div id="loadingMsg">Loading screenshot…</div>
+  </div>
+
+  <div id="notes-area">
+    <div class="notes-header">
+      <label for="notesInput">Notes</label>
+      <div class="rec-controls">
+        <button class="tbtn tbtn-outline tbtn-sm" id="recordBtn">Record</button>
+        <span class="rec-ind" id="recDot" hidden></span>
+        <span class="rec-time" id="recTimerEl" hidden>0:00</span>
+      </div>
+    </div>
+    <textarea id="notesInput" placeholder="Add notes… transcript will appear here after recording."></textarea>
+  </div>
+
+  <div id="statusBar"></div>
+
+  <script src="storage.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>
